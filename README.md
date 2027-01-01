@@ -12,7 +12,7 @@ Set this variable in the environment of the **Hexu daemon** and restart it.
 export PASEO_PLUGIN_REGISTRY=https://hexuai.github.io/hexu-plugins
 ```
 
-After a plugin is published, install it by its listed ID. For example, run `hexu plugin add maci0/paseo-alias` against the configured daemon. Read the source and permissions first. Plugin server code runs with the daemon's access.
+After a plugin is published, install it by its listed ID. For example, run `hexu plugin add maci0/alias` against the configured daemon. Read the source, plugin `README.md` and permissions first. Plugin server code runs with the daemon's access.
 
 The current default is `https://plugins.paseo.sh`. The environment override preserves the Pages project path. The explicit `host/owner/slug` syntax supports a host only, so it cannot select this project path. The daemon's `pluginRegistries` map supplies optional authorization headers by host. Leave it unset for this public registry. Never attach private credentials to a shared Pages host.
 

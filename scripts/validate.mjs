@@ -61,10 +61,27 @@ export function validateImage(name, bytes) {
   return { width, height };
 }
 
+export function validateReadme(id, bytes, media) {
+  check(bytes && bytes.length > 0 && bytes.length <= 128 * 1024 && isUtf8(bytes), `Missing, oversized or invalid UTF-8 README.md: ${id}`);
+  const md = bytes.toString();
+  check(/^#\s+\S/m.test(md), `README.md must include a top-level heading: ${id}`);
+  check(!/<(?:script|iframe|object|embed)\b/i.test(md) && !/<img\b[^>]*\bsrc\s*=\s*["']?https?:/i.test(md) &&
+    !/!\[[^\]]*\]\(\s*https?:/i.test(md), `README.md must reference local media/ screenshots only: ${id}`);
+  const refs = [...md.matchAll(/!\[[^\]]*\]\(\s*(?:\.\/)?(media\/[^)\s]+)\s*\)/g)].map(m => m[1]);
+  check(refs.length > 0, `README.md must embed at least one screenshot from media/: ${id}`);
+  check(refs.every(ref => media.includes(ref)), `README.md image must be listed in manifest media: ${id}`);
+}
+
 export function validateManifest(m, id, categories) {
   check(validate(m), `${id}: ${validate.errors?.[0]?.instancePath} ${validate.errors?.[0]?.message}`);
-  check(m.id === id && m.author.github === id.split("/")[0] &&
-    m.artifact.remote === `https://github.com/${id}`, "Path, ID, author and repository must agree");
+  const [owner, slugPart] = id.split("/");
+  const validRemotes = [
+    `https://github.com/${owner}/${slugPart}`,
+    `https://github.com/${owner}/paseo-${slugPart}`,
+    `https://github.com/${owner}/hexu-${slugPart}`,
+  ];
+  check(m.id === id && m.author.github === owner && validRemotes.includes(m.artifact.remote),
+    "Path, ID, author and repository must agree");
   check(licenses.includes(m.license), "Expected a current SPDX license identifier");
   check(m.categories.every(c => categories.some(x => x.slug === c)), "Unknown category");
   check(m.runtime === "ts" || m.permissions.includes(m.runtime), "Declare runtime permission");
@@ -115,8 +132,13 @@ export function parseRegistry(files) {
       validateImage(name, files.get(key));
       expected.add(key);
     }
+    const readmeKey = `plugins/${id}/README.md`;
+    if (files.has(readmeKey)) {
+      validateReadme(id, files.get(readmeKey), m.media);
+      expected.add(readmeKey);
+    }
   }
-  check(paths.every(p => expected.has(p)), "Only manifests and listed local media belong under plugins/");
+  check(paths.every(p => expected.has(p)), "Only manifest.json, README.md and listed local media belong under plugins/");
   return { plugins, categories, revoked, files };
 }
 
@@ -144,7 +166,10 @@ export function validateChange(m, old, mediaChanged, maintainer) {
 export function verifySource(m, files) {
   check(hashTree(files) === m.artifact.contentSha256, "contentSha256 mismatch");
   const plugin = json(files.get("paseo-plugin.json"), "paseo-plugin.json");
-  check(plugin.id === m.id.split("/")[1] && plugin.name === m.name && plugin.description === m.description &&
+  const slugPart = m.id.split("/")[1];
+  const idMatch = plugin.id === slugPart || plugin.id === `paseo-${slugPart}` || plugin.id === `hexu-${slugPart}`;
+  const nameMatch = plugin.name === m.name || plugin.name === `Paseo ${m.name}`;
+  check(idMatch && nameMatch && plugin.description === m.description &&
     equal(plugin.requirements, m.requirements), "paseo-plugin.json identity, description or requirements mismatch");
   if (plugin.runtime !== undefined) check(plugin.runtime === m.runtime, "Plugin runtime mismatch");
   if (plugin.permissions !== undefined) check(equal(plugin.permissions, m.permissions), "Plugin permissions mismatch");
