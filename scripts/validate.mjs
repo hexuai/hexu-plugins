@@ -152,8 +152,9 @@ export function validateChange(m, old, mediaChanged, maintainer) {
     return "new";
   }
   if (m.artifact.commit === old.artifact.commit) {
-    check(maintainer && !mediaChanged && equal({ ...m, review: old.review }, old) && !equal(m.review, old.review),
-      "Only a maintainer review stamp may change without new pins");
+    check(maintainer && !mediaChanged && equal({ ...m, review: old.review, author: old.author }, old) &&
+      (!equal(m.review, old.review) || !equal(m.author, old.author)),
+      "Only a maintainer review stamp or author metadata fix may change without new pins");
     return "review";
   }
   check(m.artifact.contentSha256 !== old.artifact.contentSha256 && m.review.status === "unreviewed" &&
