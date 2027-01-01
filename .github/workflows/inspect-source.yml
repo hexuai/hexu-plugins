@@ -1,0 +1,36 @@
+name: Inspect a pin
+run-name: Inspect ${{ inputs.remote }} at ${{ inputs.commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      remote:
+        description: Canonical HTTPS GitHub repository
+        required: true
+        type: string
+      commit:
+        description: Full lower-case Git commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Inspect committed files
+        env:
+          REMOTE: ${{ inputs.remote }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          ulimit -f 524288
+          node scripts/hash-plugin.mjs "$REMOTE" "$COMMIT"
+          node scripts/inspect.mjs "$REMOTE" "$COMMIT"

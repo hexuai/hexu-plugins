@@ -1,0 +1,8 @@
+[
+  { "slug": "productivity", "label": "Productivity", "description": "Shortcuts and everyday workflows" },
+  { "slug": "automation", "label": "Automation", "description": "Actions that run on your behalf" },
+  { "slug": "accounts", "label": "Accounts", "description": "Accounts, usage and routing" },
+  { "slug": "developer-tools", "label": "Developer tools", "description": "Tools for building and debugging software" },
+  { "slug": "interface", "label": "Interface", "description": "Views and interaction" },
+  { "slug": "integrations", "label": "Integrations", "description": "External services and data sources" }
+]
