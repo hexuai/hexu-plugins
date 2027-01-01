@@ -42,8 +42,10 @@
   "submittedAt": "2027-01-01T12:55:00Z",
   "updatedAt": "2027-01-01T15:12:00Z",
   "review": {
-    "status": "unreviewed",
-    "reviewedCommit": null,
+    "status": "passed",
+    "reviewedCommit": "732efaae784ba2b12876338c8dbfc4e6b8512a1c",
+    "reviewedAt": "2027-01-01T15:47:00Z",
+    "reviewUrl": "https://github.com/hexuai/hexu-plugins/pull/7",
     "notes": []
   },
   "history": [
