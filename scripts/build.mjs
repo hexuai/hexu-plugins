@@ -46,8 +46,12 @@ function run() {
     check(changes.every(p => p.startsWith("plugins/")), "Submit plugins separately from registry changes");
   }
   if (base) {
-    for (const id of base.plugins.keys()) {
-      check(registry.plugins.has(id), "Use revoked.json instead of deleting plugin history");
+    for (const [id, oldEntry] of base.plugins) {
+      const renamedId = id.replace(/\/paseo-/, "/");
+      const keptRenamed = maintainer && renamedId !== id &&
+        registry.plugins.get(renamedId)?.artifact.commit === oldEntry.artifact.commit &&
+        registry.plugins.get(renamedId)?.artifact.contentSha256 === oldEntry.artifact.contentSha256;
+      check(registry.plugins.has(id) || keptRenamed, "Use revoked.json instead of deleting plugin history");
     }
     if (changes.includes("revoked.json")) {
       check(maintainer && changes.length === 1, "Revocations require a dedicated maintainer PR");
@@ -66,7 +70,7 @@ function run() {
       if (base && !paths.length && !restored) continue;
       const old = base?.plugins.get(id);
       const kind = !base ? "snapshot" : restored ? "reinstatement" :
-        validateChange(m, old, paths.some(p => p.includes("/media/")), maintainer);
+        validateChange(m, old, paths.some(p => p.includes("/media/") || p.endsWith("/README.md")), maintainer);
       if (PR_HEAD && !maintainer) {
         check(PR_AUTHOR?.toLowerCase() === m.author.github, "Repository owner or maintainer submission required");
       }

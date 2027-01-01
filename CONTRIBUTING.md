@@ -2,7 +2,7 @@
 
 ## First submission
 
-1. Publish a public GitHub repository containing the plugin at the root. Use lowercase letters, digits and single interior hyphens for the owner and repository name. Your ID is `owner/slug`, where the slug is the repository name. Submit from the owner account. For an organization, arrange a maintainer submission after verifying ownership.
+1. Publish a public GitHub repository containing the plugin at the root. Use lowercase letters, digits and single interior hyphens for the owner and slug. Omit any `paseo-` prefix from the registry slug (a repository named `paseo-slug` or `hexu-slug` maps cleanly to `owner/slug`). Submit from the owner account. For an organization, arrange a maintainer submission after verifying ownership.
 2. Choose a full commit on the intended branch. Copy the GitHub commit URL into your PR. Check the license and the right to redistribute each screenshot.
 3. In a clone of this registry, run the following command with the real remote and 40-character commit. It needs Node 24 and Git, with no package installation.
 
@@ -10,7 +10,7 @@
 node scripts/hash-plugin.mjs https://github.com/owner/slug FULL_COMMIT_SHA
 ```
 
-4. Create `plugins/owner/slug/manifest.json` and `plugins/owner/slug/media/`. Copy one to six real screenshots into that directory. List every image once in display order. Use lowercase filenames with digits, hyphens or underscores and a `.png`, `.webp` or `.jpg` extension. Each image must be 640 to 4096 pixels wide, 360 to 4096 pixels high and at most 2 MiB. Remove secrets and private information. External media, symlinks and LFS pointers are rejected.
+4. Create `plugins/owner/slug/manifest.json`, `plugins/owner/slug/README.md` and `plugins/owner/slug/media/`. Copy one to six real screenshots into `media/` and embed at least one of them in `README.md` using a relative `media/...` link so humans browsing GitHub see what the plugin does. List every image once in display order. Use lowercase filenames with digits, hyphens or underscores and a `.png`, `.webp` or `.jpg` extension. Each image must be 640 to 4096 pixels wide, 360 to 4096 pixels high and at most 2 MiB. Remove secrets and private information. External media, symlinks and LFS pointers are rejected.
 5. Adapt this example. Replace both sample pins and the timestamps. Match `paseo-plugin.json` exactly for the slug in `id`, the name, description and any requirements. Use plain text for the overview. Choose current [SPDX identifiers](https://spdx.org/licenses/) and [category slugs](categories.json). Use UTC seconds for all dates.
 
 ```json
@@ -39,7 +39,7 @@ node scripts/hash-plugin.mjs https://github.com/owner/slug FULL_COMMIT_SHA
 }
 ```
 
-6. Commit the listing and screenshots only. Open a PR against `main`. Explain sensitive access, destinations, dependencies and every warning. Review the bot comment and the downloadable `registry-preview` artifact. Registry tooling, categories and revocations belong in separate PRs.
+6. Commit `manifest.json`, `README.md` and screenshots only. Open a PR against `main`. Explain sensitive access, destinations, dependencies and every warning. Review the bot comment and the downloadable `registry-preview` artifact. Registry tooling, categories and revocations belong in separate PRs.
 
 ## Update an existing plugin
 

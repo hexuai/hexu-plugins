@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fetchTree, hashTree, validateLinks } from "./hash-plugin.mjs";
 import {
-  json, parseRegistry, previousRevision, validateChange, validateImage, validateManifest, verifySource,
+  json, parseRegistry, previousRevision, validateChange, validateImage, validateManifest, validateReadme, verifySource,
 } from "./validate.mjs";
 import { base, documents, publish, render } from "./publish.mjs";
 import { PluginRegistryIndexSchema, PublishedPluginDetailSchema, parsePluginRegistryReference } from "@getpaseo/protocol/plugin-registry";
@@ -47,7 +47,9 @@ function png(width = 640, height = 360) {
 function registry() {
   return new Map([
     ["categories.json", data(categories)], ["revoked.json", data([])],
-    [`plugins/${id}/manifest.json`, data(example())], [`plugins/${id}/media/hello.png`, png()],
+    [`plugins/${id}/manifest.json`, data(example())],
+    [`plugins/${id}/README.md`, Buffer.from("# Hello\n\nSay hello.\n\n![Hello](media/hello.png)\n")],
+    [`plugins/${id}/media/hello.png`, png()],
   ]);
 }
 
@@ -123,8 +125,27 @@ test("media checks verify file type, integrity, bounds and exact inclusion", () 
   const files = registry();
   files.set(`plugins/${id}/media/unused.png`, valid);
   assert.throws(() => parseRegistry(files), /listed local media/);
+  files.delete(`plugins/${id}/media/unused.png`);
+  files.set(`plugins/${id}/README.md`, Buffer.from("# Hello\n\nNo screenshot here.\n"));
+  assert.throws(() => parseRegistry(files), /embed at least one screenshot/);
+  files.set(`plugins/${id}/README.md`, Buffer.from("# Hello\n\n![Ext](https://evil.test/a.png)\n"));
+  assert.throws(() => parseRegistry(files), /local media/);
+  files.set(`plugins/${id}/README.md`, Buffer.from("# Hello\n\n![Hello](media/hello.png)\n"));
   files.delete(`plugins/${id}/media/hello.png`);
   assert.throws(() => parseRegistry(files), /Missing/);
+});
+
+test("prefixless slugs match paseo-prefixed upstream repos and manifests", () => {
+  const m = example();
+  m.artifact.remote = "https://github.com/alice/paseo-hello";
+  validateManifest(m, id, categories);
+  const files = new Map([
+    ["paseo-plugin.json", data({ id: "paseo-hello", name: "Paseo Hello", description: "A greeting" })],
+    ["index.server.ts", Buffer.from("export default function hello() {}")],
+  ]);
+  m.artifact.contentSha256 = hashTree(files);
+  verifySource(m, files);
+  validateReadme(id, Buffer.from("# Hello\n\n![Preview](media/hello.png)\n"), m.media);
 });
 
 test("updates preserve the complete previous pin and cannot reuse approval", () => {
