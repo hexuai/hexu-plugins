@@ -1,5 +1,5 @@
 {
-  "id": "maci0/paseo-alias",
+  "id": "maci0/alias",
   "name": "Alias",
   "description": "Define your own slash commands that expand to another command or a prompt",
   "author": { "github": "maci0", "name": "Marcel W. Wysocki" },

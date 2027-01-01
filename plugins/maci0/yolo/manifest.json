@@ -1,5 +1,5 @@
 {
-  "id": "maci0/paseo-yolo",
+  "id": "maci0/yolo",
   "name": "YOLO mode",
   "description": "Auto-approve agent permission requests across all workspaces on a daemon while leaving questions for you. High risk: agents run commands and edit or delete files without asking.",
   "author": { "github": "maci0", "name": "Marcel W. Wysocki" },
