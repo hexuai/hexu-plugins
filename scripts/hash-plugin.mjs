@@ -35,6 +35,17 @@ function git(cwd, args, input) {
   });
 }
 
+// A documentation alias is hashed as its Git blob. Never resolve a link on disk.
+export function validateLinks(files, modes, registry) {
+  const doc = /^[a-zA-Z0-9_-]+\.md$/;
+  for (const [path, mode] of modes) {
+    if (mode !== "120000") continue;
+    const target = files.get(path).toString();
+    check(!registry && doc.test(path) && doc.test(target) && modes.get(target) === "100644",
+      "Only root Markdown aliases to regular sibling documents are allowed in plugin sources");
+  }
+}
+
 export function readTree(cwd, commit, registry = false) {
   check(commitPattern.test(commit), "Expected a full lower-case commit SHA");
   check(git(cwd, ["cat-file", "-t", commit]).toString().trim() === "commit", "Not a commit");
@@ -45,8 +56,8 @@ export function readTree(cwd, commit, registry = false) {
   let total = 0;
   const seen = new Set();
   const rows = entries.map(line => {
-    const parsed = /^(100644|100755) blob ([a-f0-9]{40}) +(\d+)\t(.+)$/u.exec(line);
-    check(parsed, "Only regular files are supported (no symlinks or submodules)");
+    const parsed = /^(100644|100755|120000) blob ([a-f0-9]{40}) +(\d+)\t(.+)$/u.exec(line);
+    check(parsed, "Unsupported Git object or submodule");
     const [, mode, oid, size, path] = parsed;
     const key = path.normalize("NFC").toLowerCase();
     check(!seen.has(key) && !/[\p{Cc}\p{Cf}\\:]/u.test(path) &&
@@ -70,6 +81,7 @@ export function readTree(cwd, commit, registry = false) {
     files.set(path, bytes);
     modes.set(path, mode);
   }
+  validateLinks(files, modes, registry);
   return { files, total, modes };
 }
 

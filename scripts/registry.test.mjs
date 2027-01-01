@@ -5,7 +5,7 @@ import { crc32, deflateSync } from "node:zlib";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fetchTree, hashTree } from "./hash-plugin.mjs";
+import { fetchTree, hashTree, validateLinks } from "./hash-plugin.mjs";
 import {
   json, parseRegistry, previousRevision, validateChange, validateImage, validateManifest, verifySource,
 } from "./validate.mjs";
@@ -59,6 +59,17 @@ test("hash uses UTF-8 byte order, raw bytes and explicit length framing", () => 
   files.set("z", Buffer.from("a\0c"));
   assert.notEqual(hashTree(files), expected);
   assert.notEqual(hashTree(new Map([["a", Buffer.from("bc")]])), hashTree(new Map([["ab", Buffer.from("c")]])));
+});
+
+test("only internal Markdown aliases to regular files are eligible in source trees", () => {
+  const modes = new Map([["Guide.md", "120000"], ["Readme.md", "100644"]]);
+  const files = new Map([["Guide.md", Buffer.from("Readme.md")]]);
+  validateLinks(files, modes, false);
+  assert.throws(() => validateLinks(files, modes, true));
+  for (const target of ["../Readme.md", "/Readme.md", "missing.md", "Guide.md", "index.ts"]) {
+    files.set("Guide.md", Buffer.from(target));
+    assert.throws(() => validateLinks(files, modes, false));
+  }
 });
 
 test("refuse ambiguous remotes and floating or shortened refs before fetching", () => {

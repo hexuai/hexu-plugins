@@ -62,10 +62,12 @@ The [schema](schema/manifest.schema.json) lists accepted values. Use `ts` for Ty
 
 ## Reproduce the digest
 
-The input consists of **all regular Git blobs** in the repository root tree at that commit. Include dotfiles, tests, assets, lockfiles and documentation. Exclude Git metadata and untracked files. Read raw blobs without line-ending conversion, export filters or checkout. Sort relative slash-delimited UTF-8 paths by unsigned byte order. For each path concatenate these bytes, with no extra bytes between files.
+The input consists of **all Git blobs** in the repository root tree at that commit. Include dotfiles, tests, assets, lockfiles and documentation. Exclude Git metadata and untracked files. Read raw blobs without line-ending conversion, export filters or checkout. Sort relative slash-delimited UTF-8 paths by unsigned byte order. For each path concatenate these bytes, with no extra bytes between files.
 
 ```text
 UTF8(path) + 0x00 + ASCII(decimal byte length) + 0x00 + file bytes
 ```
 
-Hash the concatenation once with SHA-256 and encode as lowercase hex. File modes belong to the Git pin and are compared on updates. Reject symlinks, submodules, LFS pointers, ambiguous names and non-UTF-8 paths. Plugin limits are 4,000 files, 8 MiB per blob and 48 MiB total. No remote dependency downloads are included in this digest. Pin dependencies and supply reviewable lockfiles.
+Hash the concatenation once with SHA-256 and encode as lowercase hex. File modes belong to the Git pin and are compared on updates. Reject submodules, LFS pointers, ambiguous names and non-UTF-8 paths. The only permitted source symlink is a root Markdown alias pointing directly to a regular sibling Markdown file. Hash the link's raw target name and hash the sibling separately. Never follow links. Registry submissions themselves cannot contain symlinks.
+
+Plugin limits are 4,000 files, 8 MiB per blob and 48 MiB total. No remote dependency downloads are included in this digest. Pin dependencies and supply reviewable lockfiles.
