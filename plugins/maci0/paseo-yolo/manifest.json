@@ -1,0 +1,23 @@
+{
+  "id": "maci0/paseo-yolo",
+  "name": "YOLO mode",
+  "description": "Auto-approve agent permission requests across all workspaces on a daemon while leaving questions for you. High risk: agents run commands and edit or delete files without asking.",
+  "author": { "github": "maci0", "name": "Marcel W. Wysocki" },
+  "categories": ["automation"],
+  "license": "MIT",
+  "runtime": "ts",
+  "permissions": ["auto-approve", "agents", "commands", "environment", "filesystem"],
+  "requirements": { "paseo": ">=0.22.4" },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-yolo",
+    "commit": "b8bab9e46e51ac0014eb4f5fa0c7d1ee75faf6a1",
+    "contentSha256": "48c081c4c03fe5fbac90c648df0af8e47e430411647c558fe0635e4898b9ecbc"
+  },
+  "media": ["media/screenshot-popover.png", "media/screenshot-screen.png", "media/screenshot-mobile.png"],
+  "readme": "High risk. While armed, this plugin approves pending and incoming requests across every active workspace on the daemon. Agents can run shell commands and modify or delete files without further prompts. Interactive questions remain pending. The plugin reads the daemon home setting, saves its armed state on disk, and supports a timer and session approval log. Disarm it when unattended access is no longer appropriate.",
+  "submittedAt": "2027-01-01T12:55:00Z",
+  "updatedAt": "2027-01-01T12:55:00Z",
+  "review": { "status": "unreviewed", "reviewedCommit": null, "notes": [] },
+  "history": []
+}
