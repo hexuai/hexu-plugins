@@ -2,25 +2,51 @@
   "id": "maci0/subscriptions",
   "name": "Subscriptions",
   "description": "Manage subscriptions, track usage and switch accounts in Paseo.",
-  "author": { "github": "maci0", "name": "Marcel W. Wysocki" },
-  "categories": ["accounts", "productivity"],
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "accounts",
+    "productivity"
+  ],
   "license": "MIT",
   "runtime": "ts",
   "permissions": [
-    "agents", "commands", "settings", "filesystem", "process",
-    "network", "credentials", "environment", "dynamic-code"
+    "agents",
+    "commands",
+    "settings",
+    "filesystem",
+    "process",
+    "network",
+    "credentials",
+    "environment",
+    "dynamic-code"
   ],
-  "requirements": { "paseo": ">=0.21.1", "app": ">=0.20.2" },
+  "requirements": {
+    "paseo": ">=0.21.1",
+    "app": ">=0.20.2"
+  },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/paseo-subscriptions",
     "commit": "4c13110db949115c63bcd7692ccfe92cf379d3bd",
     "contentSha256": "0792672d4a62588f94e9e2b397181b493fb4751f94fe38f60bb4b4da495c2485"
   },
-  "media": ["media/dashboard.png", "media/dashboard-dark.png", "media/dashboard-compact.png"],
+  "media": [
+    "media/dashboard.png",
+    "media/dashboard-dark.png",
+    "media/dashboard-compact.png"
+  ],
   "readme": "Track usage and reset times, choose an account in the composer and route sessions between accounts. The plugin runs provider tools, reads sign-ins and chat history, stores account settings and backups, and contacts provider APIs. Account switching can copy history or send it to another provider. Review routing and paid fallback before enabling them. The dynamic code declaration covers a bundle test in the pinned source tree.",
   "submittedAt": "2027-01-01T12:55:00Z",
   "updatedAt": "2027-01-01T12:55:00Z",
-  "review": { "status": "unreviewed", "reviewedCommit": null, "notes": [] },
+  "review": {
+    "status": "passed",
+    "reviewedCommit": "4c13110db949115c63bcd7692ccfe92cf379d3bd",
+    "reviewedAt": "2027-01-01T13:58:00Z",
+    "reviewUrl": "https://github.com/hexuai/hexu-plugins/pull/1",
+    "notes": []
+  },
   "history": []
 }
