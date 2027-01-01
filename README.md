@@ -36,6 +36,6 @@ A Hexu follow-up can change `DEFAULT_PLUGIN_REGISTRY_URL` to this base once it i
 Use Node 24 and Git. Run `npm ci --ignore-scripts`, then `npm test`. Run `npm run build` on a committed snapshot to verify all active sources and write `dist/`. This reads Git objects at HEAD, so commit changes first. Generated files stay out of Git.
 
 - [Manifest schema](schema/manifest.schema.json) and [categories](categories.json) define submission data.
-- [Validate PR](.github/workflows/validate-pr.yml) uses the default branch policy and posts one review summary per PR.
+- [Validate PR](.github/workflows/validate-pr.yml) runs after the PR preview completes, even on failure. It resolves the current PR through GitHub, rechecks the head with default branch policy and posts one review summary per PR. It never reads untrusted preview artifacts.
 - [Publish registry](.github/workflows/publish-registry.yml) runs tests, builds a PR preview and deploys main through GitHub Pages. Dispatch manually on main for a full recheck.
 - [Inspect a pin](.github/workflows/inspect-source.yml) computes a digest, image dimensions and scanner signals on a hosted runner.

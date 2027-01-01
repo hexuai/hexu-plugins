@@ -1,8 +1,9 @@
 // Runs in a fresh job using only the default branch and the trusted audit's output.
-import { readFileSync } from "node:fs";
+import { currentPull } from "./pr-context.mjs";
 
-const { GITHUB_EVENT_PATH, GITHUB_REPOSITORY, GH_TOKEN, SUMMARY, RESULT, GITHUB_RUN_ID } = process.env;
-const pr = JSON.parse(readFileSync(GITHUB_EVENT_PATH)).pull_request;
+const { GITHUB_REPOSITORY, GH_TOKEN, SUMMARY, RESULT, GITHUB_RUN_ID } = process.env;
+const pr = await currentPull();
+if (!pr) process.exit(0);
 const api = "https://api.github.com/repos/" + GITHUB_REPOSITORY;
 async function github(path, method = "GET", data) {
   const response = await fetch(api + path, {
@@ -13,8 +14,6 @@ async function github(path, method = "GET", data) {
   if (!response.ok) throw new Error(`GitHub ${method} ${path}: ${response.status}`);
   return response.json();
 }
-const latest = await github(`/pulls/${pr.number}`);
-if (latest.head.sha !== pr.head.sha || latest.state !== "open") process.exit(0);
 const success = RESULT === "success" && Boolean(SUMMARY);
 const run = `https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`;
 const marker = "<!-- hexu-security-v1 -->";

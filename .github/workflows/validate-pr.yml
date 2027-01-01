@@ -1,22 +1,24 @@
 name: Validate PR
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: ["Publish registry"]
+    types: [completed]
 
 permissions: {}
 concurrency:
-  group: audit-${{ github.event.pull_request.number }}
+  group: audit-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: true
 
 jobs:
   audit:
+    if: github.event.workflow_run.event == 'pull_request'
     name: Audit pinned source
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
+      pull-requests: read
     outputs:
       summary: ${{ steps.audit.outputs.summary }}
     steps:
@@ -29,20 +31,27 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Resolve open PR from GitHub
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/pr-context.mjs
+      - if: steps.pr.outputs.author != ''
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate manifests, verify pins, scan diffs and parse the registry
         id: audit
+        if: steps.pr.outputs.author != ''
         env:
           BASE_SHA: ${{ github.sha }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD: ${{ github.event.workflow_run.head_sha }}
+          PR_AUTHOR: ${{ steps.pr.outputs.author }}
         run: |
           ulimit -f 524288
           node scripts/build.mjs
   report:
     name: Update security summary
     needs: audit
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
