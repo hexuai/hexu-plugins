@@ -2,7 +2,7 @@
   "id": "maci0/subscriptions",
   "name": "Subscriptions",
   "description": "Manage subscriptions, track usage and switch accounts in Paseo.",
-  "author": { "github": "maci0", "name": "Kapybara" },
+  "author": { "github": "maci0", "name": "Marcel W. Wysocki" },
   "categories": ["accounts", "productivity"],
   "license": "MIT",
   "runtime": "ts",
