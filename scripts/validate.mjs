@@ -75,6 +75,7 @@ export function validateReadme(id, bytes, media) {
 export function validateManifest(m, id, categories) {
   check(validate(m), `${id}: ${validate.errors?.[0]?.instancePath} ${validate.errors?.[0]?.message}`);
   const [owner, slugPart] = id.split("/");
+  check(!slugPart.startsWith("paseo-"), "Omit the paseo- prefix from the plugin slug");
   const validRemotes = [
     `https://github.com/${owner}/${slugPart}`,
     `https://github.com/${owner}/paseo-${slugPart}`,
@@ -133,10 +134,8 @@ export function parseRegistry(files) {
       expected.add(key);
     }
     const readmeKey = `plugins/${id}/README.md`;
-    if (files.has(readmeKey)) {
-      validateReadme(id, files.get(readmeKey), m.media);
-      expected.add(readmeKey);
-    }
+    validateReadme(id, files.get(readmeKey), m.media);
+    expected.add(readmeKey);
   }
   check(paths.every(p => expected.has(p)), "Only manifest.json, README.md and listed local media belong under plugins/");
   return { plugins, categories, revoked, files };
