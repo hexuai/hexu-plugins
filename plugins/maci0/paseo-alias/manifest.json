@@ -1,0 +1,23 @@
+{
+  "id": "maci0/paseo-alias",
+  "name": "Alias",
+  "description": "Define your own slash commands that expand to another command or a prompt",
+  "author": { "github": "maci0", "name": "Marcel W. Wysocki" },
+  "categories": ["productivity"],
+  "license": "MIT",
+  "runtime": "ts",
+  "permissions": ["commands", "settings", "agents"],
+  "requirements": { "paseo": ">=0.16.1" },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-alias",
+    "commit": "74feb64051f9d1f0106e22bd11072dac99d683e8",
+    "contentSha256": "3f79a1d1914d7d743f4e75d8005884de0e883d6700388eea2de416a8c968c5e5"
+  },
+  "media": ["media/screenshot-aliases.png"],
+  "readme": "Create a shortcut in the Aliases screen or type /alias add gm summarize the repository in five bullets. Send /gm in the composer to run it. An alias can expand to another command or a prompt. The plugin stores your aliases in settings and sends the expanded text to the active agent.",
+  "submittedAt": "2027-01-01T12:55:00Z",
+  "updatedAt": "2027-01-01T12:55:00Z",
+  "review": { "status": "unreviewed", "reviewedCommit": null, "notes": [] },
+  "history": []
+}
