@@ -1,7 +1,7 @@
 {
   "id": "maci0/subscriptions",
   "name": "Subscriptions",
-  "description": "Manage subscriptions, track usage and switch accounts in Paseo.",
+  "description": "Manage subscriptions, track usage and switch accounts in Hexu.",
   "author": {
     "github": "maci0",
     "name": "Marcel W. Wysocki"
@@ -30,8 +30,8 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/paseo-subscriptions",
-    "commit": "4c13110db949115c63bcd7692ccfe92cf379d3bd",
-    "contentSha256": "0792672d4a62588f94e9e2b397181b493fb4751f94fe38f60bb4b4da495c2485"
+    "commit": "732efaae784ba2b12876338c8dbfc4e6b8512a1c",
+    "contentSha256": "ab4f426c19a63c8f636a3682918f21758a5d47a1c4f7a15834d0b5b0f3143b73"
   },
   "media": [
     "media/dashboard.png",
@@ -40,13 +40,17 @@
   ],
   "readme": "Track usage and reset times, choose an account in the composer and route sessions between accounts. The plugin runs provider tools, reads sign-ins and chat history, stores account settings and backups, and contacts provider APIs. Account switching can copy history or send it to another provider. Review routing and paid fallback before enabling them. The dynamic code declaration covers a bundle test in the pinned source tree.",
   "submittedAt": "2027-01-01T12:55:00Z",
-  "updatedAt": "2027-01-01T12:55:00Z",
+  "updatedAt": "2027-01-01T15:12:00Z",
   "review": {
-    "status": "passed",
-    "reviewedCommit": "4c13110db949115c63bcd7692ccfe92cf379d3bd",
-    "reviewedAt": "2027-01-01T13:58:00Z",
-    "reviewUrl": "https://github.com/hexuai/hexu-plugins/pull/1",
+    "status": "unreviewed",
+    "reviewedCommit": null,
     "notes": []
   },
-  "history": []
+  "history": [
+    {
+      "commit": "4c13110db949115c63bcd7692ccfe92cf379d3bd",
+      "contentSha256": "0792672d4a62588f94e9e2b397181b493fb4751f94fe38f60bb4b4da495c2485",
+      "publishedAt": "2027-01-01T12:55:00Z"
+    }
+  ]
 }
