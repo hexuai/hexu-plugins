@@ -130,13 +130,16 @@ test("media checks verify file type, integrity, bounds and exact inclusion", () 
   assert.throws(() => parseRegistry(files), /embed at least one screenshot/);
   files.set(`plugins/${id}/README.md`, Buffer.from("# Hello\n\n![Ext](https://evil.test/a.png)\n"));
   assert.throws(() => parseRegistry(files), /local media/);
+  files.delete(`plugins/${id}/README.md`);
+  assert.throws(() => parseRegistry(files), /README\.md/);
   files.set(`plugins/${id}/README.md`, Buffer.from("# Hello\n\n![Hello](media/hello.png)\n"));
   files.delete(`plugins/${id}/media/hello.png`);
   assert.throws(() => parseRegistry(files), /Missing/);
 });
 
-test("prefixless slugs match paseo-prefixed upstream repos and manifests", () => {
+test("prefixless slugs match paseo-prefixed upstream repos and reject paseo- slugs", () => {
   const m = example();
+  assert.throws(() => validateManifest({ ...m, id: "alice/paseo-hello", artifact: { ...m.artifact, remote: "https://github.com/alice/paseo-hello" } }, "alice/paseo-hello", categories), /paseo- prefix/);
   m.artifact.remote = "https://github.com/alice/paseo-hello";
   validateManifest(m, id, categories);
   const files = new Map([
