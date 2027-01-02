@@ -1,0 +1,41 @@
+{
+  "id": "maci0/loopback-llm",
+  "name": "Loopback LLM Proxy",
+  "description": "Opt-in loopback OpenAI-compatible /v1 LLM proxy with ordered fallback provider chain written in Zig WebAssembly.",
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "accounts",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "runtime": "wasm",
+  "permissions": [
+    "wasm",
+    "network",
+    "settings"
+  ],
+  "requirements": {
+    "paseo": ">=0.23.3"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/hexu-plugin-loopback-llm",
+    "commit": "125e8eb4ca69b69452aec368dfaa16ae88f4af80",
+    "contentSha256": "b9e24d1738620d9555422d452531b49bb5e3e9b1a21d8e0c57f97ab898df1c6d"
+  },
+  "media": [
+    "media/screenshot-proxy.png"
+  ],
+  "readme": "Run an opt-in OpenAI-compatible /v1 LLM proxy bound strictly to 127.0.0.1 (default port 17922) with an ordered fallback provider chain, written in Zig and compiled to bounded WebAssembly modules. Rejects DNS-rebinding Host headers, supports optional constant-time Bearer token authentication via an environment variable name, streams SSE chunks, and automatically fails over across configured provider/model targets on 429, quota exhaustion, or transient 5xx failures before the first output token without ever failing over mid-stream.",
+  "submittedAt": "2027-01-02T03:59:00Z",
+  "updatedAt": "2027-01-02T03:59:00Z",
+  "review": {
+    "status": "unreviewed",
+    "reviewedCommit": null,
+    "notes": []
+  },
+  "history": []
+}
