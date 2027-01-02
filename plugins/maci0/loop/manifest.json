@@ -1,0 +1,42 @@
+{
+  "id": "maci0/loop",
+  "name": "Loop",
+  "description": "Repeat a prompt or slash command across agent turns with pause, resume, stop, status, stop patterns, and runaway protection.",
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "automation",
+    "productivity"
+  ],
+  "license": "MIT",
+  "runtime": "wasm",
+  "permissions": [
+    "wasm",
+    "agents",
+    "commands",
+    "filesystem"
+  ],
+  "requirements": {
+    "paseo": ">=0.23.3"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/hexu-plugin-loop",
+    "commit": "5164cd4d03108cc21143a5117863c2962c3e7e41",
+    "contentSha256": "19038da2e062f113a1e727f646d90bbdf4245b301690c6e4d85bc4e45b21fe49"
+  },
+  "media": [
+    "media/screenshot-loop.png"
+  ],
+  "readme": "Repeat a prompt or slash command across settled agent turns with /loop. Supports fixed round budgets, pause, resume, stop, status, optional stop patterns (--until with --ignore-case), error handling (--stop-on-error), per-agent isolation, and default 100-turn runaway protection with explicit --cap or --unlimited override. Powered by a freestanding C WebAssembly engine (loop.wasm) with zero idle polling and a redacted manager.summary RPC capped at 8 KiB.",
+  "submittedAt": "2027-01-02T04:18:14Z",
+  "updatedAt": "2027-01-02T04:18:14Z",
+  "review": {
+    "status": "unreviewed",
+    "reviewedCommit": null,
+    "notes": []
+  },
+  "history": []
+}
