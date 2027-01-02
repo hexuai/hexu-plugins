@@ -1,0 +1,42 @@
+{
+  "id": "maci0/devtools",
+  "name": "DevTools",
+  "description": "Opt-in local debugging and persistent Python and Bun evaluation.",
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "runtime": "ts",
+  "permissions": [
+    "process",
+    "dynamic-code",
+    "settings",
+    "filesystem",
+    "network"
+  ],
+  "requirements": {
+    "paseo": ">=0.23.3"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/hexu-plugin-devtools",
+    "commit": "b6bd7d6f8291552c7c8c65d4e4692ec069bc372b",
+    "contentSha256": "a84b805b921a0e89234b1ce5c7e296a1c315b7a7338010748da9e03c00297545"
+  },
+  "media": [
+    "media/devtools.png"
+  ],
+  "readme": "DevTools adds an opt-in Debug Adapter Protocol bridge (lldb-dap, debugpy, dlv, or custom stdio adapters) and session-scoped persistent Python and Bun evaluation kernels. Both capabilities default to off and require explicit opt-in in plugin settings. Active adapter and kernel child processes are tracked per session and terminated automatically when a session ends or the plugin unloads.",
+  "submittedAt": "2027-01-02T03:50:00Z",
+  "updatedAt": "2027-01-02T03:50:00Z",
+  "review": {
+    "status": "unreviewed",
+    "reviewedCommit": null,
+    "notes": []
+  },
+  "history": []
+}
