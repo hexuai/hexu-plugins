@@ -23,21 +23,26 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-loopback-llm",
-    "commit": "1f72e72fc952ad96fcd4d203aa64522685d3d581",
-    "contentSha256": "ddd35d152dffc9322fd77fee66a05e360ae330c200148559cbaf7abed01743d9"
+    "commit": "7cdcbcdca83ebbfe7c8a4c81a13b82c377fd314e",
+    "contentSha256": "1ee9c3e7b35802b06fe8298ae1b109d9effe5fcc8146b2307565322978c70448"
   },
   "media": [
     "media/screenshot-proxy.png"
   ],
   "readme": "Run an opt-in OpenAI-compatible /v1 LLM proxy bound strictly to 127.0.0.1 (default port 17922) with an ordered fallback provider chain, written in Zig and compiled to bounded WebAssembly modules. Rejects DNS-rebinding Host headers, supports optional constant-time Bearer token authentication via an environment variable name, streams SSE chunks, and automatically fails over across configured provider/model targets on 429, quota exhaustion, or transient 5xx failures before the first output token without ever failing over mid-stream.",
   "submittedAt": "2027-01-02T03:59:00Z",
-  "updatedAt": "2027-01-02T05:00:52Z",
+  "updatedAt": "2027-01-02T18:07:34Z",
   "review": {
     "status": "unreviewed",
     "reviewedCommit": null,
     "notes": []
   },
   "history": [
+    {
+      "commit": "1f72e72fc952ad96fcd4d203aa64522685d3d581",
+      "contentSha256": "ddd35d152dffc9322fd77fee66a05e360ae330c200148559cbaf7abed01743d9",
+      "publishedAt": "2027-01-02T05:00:52Z"
+    },
     {
       "commit": "125e8eb4ca69b69452aec368dfaa16ae88f4af80",
       "contentSha256": "b9e24d1738620d9555422d452531b49bb5e3e9b1a21d8e0c57f97ab898df1c6d",
