@@ -26,19 +26,25 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-feynman",
-    "commit": "f3b7147353fa88e2e16e989e3ea1acd46f3984fd",
-    "contentSha256": "fc9117cde6cf684fb49777dd3b1dead9e8b911552945259074d16d8a9931e689"
+    "commit": "4fda4b22974c30bfb5aa15c3649e5f111bf76fee",
+    "contentSha256": "d286d14356f4971e2bfd0361de7cb403d22b3bfb0f4a4e9c5b69b03a1b2c6459"
   },
   "media": [
     "media/screenshot-feynman.png"
   ],
   "readme": "Run evidence-first research workflows directly in Hexu and Paseo with a bounded Rust WebAssembly core. Supports deep research, literature reviews, paper-vs-code audits, severity-graded reviews, bounded review loops, replication planning, ML training recipes, source comparison, paper drafting, and disk-backed single-source summaries. Includes dual-index citation provenance tracking, Crossref and OpenAlex retraction checking, a source curator toggle, academic database search, and a redacted headless manager summary.",
   "submittedAt": "2027-01-02T04:20:00Z",
-  "updatedAt": "2027-01-02T04:20:00Z",
+  "updatedAt": "2027-01-02T18:01:34Z",
   "review": {
     "status": "unreviewed",
     "reviewedCommit": null,
     "notes": []
   },
-  "history": []
+  "history": [
+    {
+      "commit": "f3b7147353fa88e2e16e989e3ea1acd46f3984fd",
+      "contentSha256": "fc9117cde6cf684fb49777dd3b1dead9e8b911552945259074d16d8a9931e689",
+      "publishedAt": "2027-01-02T04:20:00Z"
+    }
+  ]
 }

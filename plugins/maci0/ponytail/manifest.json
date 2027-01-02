@@ -25,19 +25,25 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-ponytail",
-    "commit": "e927d9a5c8761c6eab3c6a62332f43eaaf58d42c",
-    "contentSha256": "ab2ecde2f185d1300c7834f473e79cf497f033ce536acdaaa6244ef63f4098fd"
+    "commit": "d40fb7921bfd66befdb21c314bf0f79e738715f6",
+    "contentSha256": "8ecec38ab01c053cb651f5a3217f259841cb334c22706393cbfc0fdfcd101b53"
   },
   "media": [
     "media/screenshot-ponytail.png"
   ],
   "readme": "Ponytail is a lazy senior dev mode plugin powered by an AssemblyScript WASM core (ponytail.wasm). Choose off, lite, full, ultra, or session-only review from Settings, the composer chip, /ponytail, or the ponytail agent tool. Active levels inject a mode-filtered anti-over-engineering ladder ruleset, while off injects 0 bytes. Includes 6 bundled skills (ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help), standalone stop ponytail / normal mode deactivation, 0.00 Hz idle power draw, and a redacted manager.summary RPC capped at 8 KiB. Adapted from DietrichGebert/ponytail (MIT).",
   "submittedAt": "2027-01-02T04:21:57Z",
-  "updatedAt": "2027-01-02T04:21:57Z",
+  "updatedAt": "2027-01-02T18:01:34Z",
   "review": {
     "status": "unreviewed",
     "reviewedCommit": null,
     "notes": []
   },
-  "history": []
+  "history": [
+    {
+      "commit": "e927d9a5c8761c6eab3c6a62332f43eaaf58d42c",
+      "contentSha256": "ab2ecde2f185d1300c7834f473e79cf497f033ce536acdaaa6244ef63f4098fd",
+      "publishedAt": "2027-01-02T04:21:57Z"
+    }
+  ]
 }
