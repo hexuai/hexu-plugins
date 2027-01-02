@@ -1,0 +1,43 @@
+{
+  "id": "maci0/ponytail",
+  "name": "Ponytail",
+  "description": "Lazy senior dev mode with 6 skills, always-on mode-filtered anti-over-engineering ruleset, /ponytail command, settings card, and composer chip powered by AssemblyScript WASM.",
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "developer-tools",
+    "productivity"
+  ],
+  "license": "MIT",
+  "runtime": "wasm",
+  "permissions": [
+    "wasm",
+    "filesystem",
+    "commands",
+    "settings",
+    "agents"
+  ],
+  "requirements": {
+    "paseo": ">=0.23.0"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/hexu-plugin-ponytail",
+    "commit": "810e51eb825ce9f91dffef0808acec06d190beaa",
+    "contentSha256": "f0c34a1947d34407529aa5b68d30bf85b2e1eed11f6c3ffe47a95e6f85002cd7"
+  },
+  "media": [
+    "media/screenshot-ponytail.png"
+  ],
+  "readme": "Ponytail is a lazy senior dev mode plugin powered by an AssemblyScript WASM core (ponytail.wasm). Choose off, lite, full, ultra, or session-only review from Settings, the composer chip, /ponytail, or the ponytail agent tool. Active levels inject a mode-filtered anti-over-engineering ladder ruleset, while off injects 0 bytes. Includes 6 bundled skills (ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help), standalone stop ponytail / normal mode deactivation, 0.00 Hz idle power draw, and a redacted manager.summary RPC capped at 8 KiB. Adapted from DietrichGebert/ponytail (MIT).",
+  "submittedAt": "2027-01-02T04:21:57Z",
+  "updatedAt": "2027-01-02T04:21:57Z",
+  "review": {
+    "status": "unreviewed",
+    "reviewedCommit": null,
+    "notes": []
+  },
+  "history": []
+}
