@@ -15,7 +15,9 @@
     "filesystem",
     "network",
     "settings",
-    "wasm"
+    "wasm",
+    "process",
+    "environment"
   ],
   "requirements": {
     "paseo": ">=0.23.0"
@@ -23,19 +25,25 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-chatjimmy",
-    "commit": "03fd81b556cf8e1db9898dd723dcb5fb7a34ed11",
-    "contentSha256": "0e6d59b77aab750f8f5c78e2e3d087c41f9e6f63f235c3275d72274192e27702"
+    "commit": "a4a6b5d18a1d26b5c0c816d650ce4a127eb325f9",
+    "contentSha256": "aa1ed2cebf9c281f2367f0f91a5351e2911c691f6a49298739d04da70f896604"
   },
   "media": [
     "media/screenshot-settings.png"
   ],
   "readme": "Adds the public Taalas-hosted Llama 3.1 8B chat route from chatjimmy.ai as a text-only Hexu and Paseo provider with no API key required. Core request framing, 6144-token context budgeting and automatic history trimming, trailing stats parsing, error classification, and redacted headless manager summaries execute inside chatjimmy.wasm compiled from pure Go via TinyGo targeting wasm-unknown with bounded 32-bit memory.",
   "submittedAt": "2027-01-02T04:22:00Z",
-  "updatedAt": "2027-01-02T04:22:00Z",
+  "updatedAt": "2027-01-02T18:17:57Z",
   "review": {
     "status": "unreviewed",
     "reviewedCommit": null,
     "notes": []
   },
-  "history": []
+  "history": [
+    {
+      "commit": "03fd81b556cf8e1db9898dd723dcb5fb7a34ed11",
+      "contentSha256": "0e6d59b77aab750f8f5c78e2e3d087c41f9e6f63f235c3275d72274192e27702",
+      "publishedAt": "2027-01-02T04:22:00Z"
+    }
+  ]
 }

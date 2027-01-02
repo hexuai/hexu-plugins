@@ -30,19 +30,25 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-protonpass",
-    "commit": "fbe4e758780d3038f2d3a8ac7c5f6682865045d7",
-    "contentSha256": "4b25839abb43d8f10da6ce86d0a68a528573a4d886a6d5b6f40aa15a8ed66d66"
+    "commit": "a105e14828a6f14f97fb5888d19a0d847f604485",
+    "contentSha256": "6960b7de8f8164579e22f469c10c9b1b9eb87f3b4c7cb96f88ce05d2da2e070d"
   },
   "media": [
     "media/screenshot-protonpass.png"
   ],
   "readme": "Give Hexu agents dedicated, strictly isolated Proton Pass Agent Vaults with zero plaintext secrets exposed to LLM context, plugin config JSON, logs, UI snapshots, or WASM linear memory. Powered by a bounded, import-free Rust WebAssembly core (protonpass.wasm, at most 64 memory pages, 64 KiB input buffer) enforcing fail-closed Agent Vault allowlists, pass:// URI validation, secret redaction, native hexu.ui.elements@1 UI, and a redacted headless manager.summary. Supports both Proton Pass CLI 2.8+ (including native pass-cli agent management and audit monitoring) and the Proton Pass HTTP API with opaque host token env references and 0.00 Hz idle hygiene.",
   "submittedAt": "2027-01-02T04:44:00Z",
-  "updatedAt": "2027-01-02T04:44:00Z",
+  "updatedAt": "2027-01-02T18:02:21Z",
   "review": {
     "status": "unreviewed",
     "reviewedCommit": null,
     "notes": []
   },
-  "history": []
+  "history": [
+    {
+      "commit": "fbe4e758780d3038f2d3a8ac7c5f6682865045d7",
+      "contentSha256": "4b25839abb43d8f10da6ce86d0a68a528573a4d886a6d5b6f40aa15a8ed66d66",
+      "publishedAt": "2027-01-02T04:44:00Z"
+    }
+  ]
 }

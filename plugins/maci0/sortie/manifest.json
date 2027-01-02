@@ -25,8 +25,8 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-sortie",
-    "commit": "451b98b437d531d6b2920d353b662ef10e784958",
-    "contentSha256": "1ffbedb36eda26874b73b08f50bc9971b0c3ae7cc757eed50fbdc6cc359263b2"
+    "commit": "ea5e48eba50cbda50c27b45422a119b6575f787f",
+    "contentSha256": "ae593fb617d44c3a2e3b8ef9c8e78b1c417091c16da1e445a6cb45c624077f37"
   },
   "media": [
     "media/screenshot-sessions.png",
@@ -34,11 +34,17 @@
   ],
   "readme": "Browse remote Sortie VM sessions, live CPU/RAM/disk/network stats, saved run logs, and workspace terminals from Hexu or Paseo. Lists sessions on the selected daemon host with search, saved libvirt hardware details, and workspace filtering by GitHub origin and branch. Supports opt-in live resource streaming, local saved log previews, explicit workspace terminals (launch, sync, shell, attach, follow logs, stop, resume, release), loopback Sortie Manager launch, and a read-only manager.summary RPC. Requires the sortie CLI on the daemon host PATH.",
   "submittedAt": "2027-01-02T05:06:00Z",
-  "updatedAt": "2027-01-02T05:06:00Z",
+  "updatedAt": "2027-01-02T18:01:34Z",
   "review": {
     "status": "unreviewed",
     "reviewedCommit": null,
     "notes": []
   },
-  "history": []
+  "history": [
+    {
+      "commit": "451b98b437d531d6b2920d353b662ef10e784958",
+      "contentSha256": "1ffbedb36eda26874b73b08f50bc9971b0c3ae7cc757eed50fbdc6cc359263b2",
+      "publishedAt": "2027-01-02T05:06:00Z"
+    }
+  ]
 }

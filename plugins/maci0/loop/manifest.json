@@ -24,19 +24,25 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-loop",
-    "commit": "5164cd4d03108cc21143a5117863c2962c3e7e41",
-    "contentSha256": "19038da2e062f113a1e727f646d90bbdf4245b301690c6e4d85bc4e45b21fe49"
+    "commit": "a850f6a1acdab086fa82b7a93bdf67f01332a20a",
+    "contentSha256": "e9fe423dc32ee416073fe60864cc67933f48b476c197e58080a62581d5d52a47"
   },
   "media": [
     "media/screenshot-loop.png"
   ],
   "readme": "Repeat a prompt or slash command across settled agent turns with /loop. Supports fixed round budgets, pause, resume, stop, status, optional stop patterns (--until with --ignore-case), error handling (--stop-on-error), per-agent isolation, and default 100-turn runaway protection with explicit --cap or --unlimited override. Powered by a freestanding C WebAssembly engine (loop.wasm) with zero idle polling and a redacted manager.summary RPC capped at 8 KiB.",
   "submittedAt": "2027-01-02T04:18:14Z",
-  "updatedAt": "2027-01-02T04:18:14Z",
+  "updatedAt": "2027-01-02T18:01:34Z",
   "review": {
     "status": "unreviewed",
     "reviewedCommit": null,
     "notes": []
   },
-  "history": []
+  "history": [
+    {
+      "commit": "5164cd4d03108cc21143a5117863c2962c3e7e41",
+      "contentSha256": "19038da2e062f113a1e727f646d90bbdf4245b301690c6e4d85bc4e45b21fe49",
+      "publishedAt": "2027-01-02T04:18:14Z"
+    }
+  ]
 }
