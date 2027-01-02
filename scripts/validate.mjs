@@ -80,6 +80,7 @@ export function validateManifest(m, id, categories) {
     `https://github.com/${owner}/${slugPart}`,
     `https://github.com/${owner}/paseo-${slugPart}`,
     `https://github.com/${owner}/hexu-${slugPart}`,
+    `https://github.com/${owner}/hexu-plugin-${slugPart}`,
   ];
   check(m.id === id && m.author.github === owner && validRemotes.includes(m.artifact.remote),
     "Path, ID, author and repository must agree");
@@ -167,8 +168,8 @@ export function verifySource(m, files) {
   check(hashTree(files) === m.artifact.contentSha256, "contentSha256 mismatch");
   const plugin = json(files.get("paseo-plugin.json"), "paseo-plugin.json");
   const slugPart = m.id.split("/")[1];
-  const idMatch = plugin.id === slugPart || plugin.id === `paseo-${slugPart}` || plugin.id === `hexu-${slugPart}`;
-  const nameMatch = plugin.name === m.name || plugin.name === `Paseo ${m.name}`;
+  const idMatch = plugin.id === slugPart || plugin.id === `paseo-${slugPart}` || plugin.id === `hexu-${slugPart}` || plugin.id === `hexu-plugin-${slugPart}`;
+  const nameMatch = plugin.name === m.name || plugin.name === `Paseo ${m.name}` || plugin.name === `Hexu ${m.name}`;
   check(idMatch && nameMatch && plugin.description === m.description &&
     equal(plugin.requirements, m.requirements), "paseo-plugin.json identity, description or requirements mismatch");
   if (plugin.runtime !== undefined) check(plugin.runtime === m.runtime, "Plugin runtime mismatch");
