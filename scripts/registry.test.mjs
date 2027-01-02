@@ -161,6 +161,8 @@ test("updates preserve the complete previous pin and cannot reuse approval", () 
   assert.equal(validateChange(old, example(), false, true), "review");
   assert.throws(() => validateChange(old, example(), false, false));
   assert.throws(() => validateChange(old, example(), true, true));
+  assert.equal(validateChange(example(), example(), true, true), "media");
+  assert.throws(() => validateChange(example(), example(), true, false));
   assert.throws(() => validateChange(old, null));
   m.artifact.commit = "b".repeat(40);
   m.updatedAt = "2026-02-01T00:00:00Z";
