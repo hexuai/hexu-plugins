@@ -79,13 +79,15 @@ The only allowed same-pin change on an existing listing is a maintainer PR that 
 
 `scripts/validate.mjs` and [schema/manifest.schema.json](schema/manifest.schema.json) enforce these checks on every submission:
 
-- **Identity parity:** `paseo-plugin.json` at the pinned commit must have `id` matching `<slug>`, `paseo-<slug>`, `hexu-<slug>`, or `hexu-plugin-<slug>`; `name` matching `manifest.name`, `Paseo <name>`, or `Hexu <name>`; and exact matches for `description`, `requirements`, and (when declared in `paseo-plugin.json`) `runtime` and `permissions`. If `package.json` declares `license`, it must match `manifest.license`.
+- **Identity parity:** `paseo-plugin.json` at the pinned commit must have `id` matching `<slug>`, `paseo-<slug>`, `hexu-<slug>`, or `hexu-plugin-<slug>`; `name` matching `manifest.name`, `Paseo <name>`, or `Hexu <name>`; and exact matches for `description`, `requirements`, and (when declared in `paseo-plugin.json`) `runtime`. If `package.json` declares `license`, it must match `manifest.license`.
 - **Categories and license:** Choose 1 to 4 unique slugs from [categories.json](categories.json) (`productivity`, `automation`, `accounts`, `developer-tools`, `interface`, `integrations`) and a valid [SPDX license identifier](https://spdx.org/licenses/).
 - **Plain-text overview:** `manifest.readme` must be non-empty plain text (`<= 5000` characters) with no `<`, `>`, Markdown images (`![`), or `http(s)://` URLs. Rich formatted docs and screenshots belong in `plugins/<owner>/<slug>/README.md`.
 - **Dates:** `submittedAt`, `updatedAt`, `history[*].publishedAt`, and `review.reviewedAt` must be valid UTC timestamps formatted as `YYYY-MM-DDTHH:MM:SSZ`, with `updatedAt >= submittedAt` and strictly descending `history[*].publishedAt < updatedAt`.
 - **Revoked listings:** A plugin ID present in [revoked.json](revoked.json) cannot be modified in a plugin PR until a maintainer removes the revocation after independent review.
 
 ## Runtime and permissions
+
+Keep catalog disclosures here. In the package, follow the [daemon permission rules](docs/authoring-plugins.md#manifest-constraints).
 
 Set `runtime` to match your plugin's primary executable artifact, verified by `scripts/validate.mjs`:
 
