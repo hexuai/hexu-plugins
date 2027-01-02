@@ -26,8 +26,8 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/hexu-plugin-feynman",
-    "commit": "b9074ade688761e59f30afc1a7dbb2fd1fe977ab",
-    "contentSha256": "61a8347d79ddcda8012229d90893c4143643a2335a70ce11bb9f5e8f0cf999a5"
+    "commit": "f3b7147353fa88e2e16e989e3ea1acd46f3984fd",
+    "contentSha256": "fc9117cde6cf684fb49777dd3b1dead9e8b911552945259074d16d8a9931e689"
   },
   "media": [
     "media/screenshot-feynman.png"
