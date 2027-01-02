@@ -1,0 +1,48 @@
+{
+  "id": "maci0/protonpass",
+  "name": "Proton Pass",
+  "description": "Isolated Proton Pass Agent Vaults for Hexu agents with dual pass-cli 2.8+ and Proton Pass API backends, bounded Rust WASM policy core, and native hexu.ui.elements@1 UI.",
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "accounts",
+    "integrations",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "runtime": "wasm",
+  "permissions": [
+    "wasm",
+    "process",
+    "network",
+    "credentials",
+    "environment",
+    "filesystem",
+    "commands",
+    "settings",
+    "agents"
+  ],
+  "requirements": {
+    "paseo": ">=0.16.1"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/hexu-plugin-protonpass",
+    "commit": "fbe4e758780d3038f2d3a8ac7c5f6682865045d7",
+    "contentSha256": "4b25839abb43d8f10da6ce86d0a68a528573a4d886a6d5b6f40aa15a8ed66d66"
+  },
+  "media": [
+    "media/screenshot-protonpass.png"
+  ],
+  "readme": "Give Hexu agents dedicated, strictly isolated Proton Pass Agent Vaults with zero plaintext secrets exposed to LLM context, plugin config JSON, logs, UI snapshots, or WASM linear memory. Powered by a bounded, import-free Rust WebAssembly core (protonpass.wasm, at most 64 memory pages, 64 KiB input buffer) enforcing fail-closed Agent Vault allowlists, pass:// URI validation, secret redaction, native hexu.ui.elements@1 UI, and a redacted headless manager.summary. Supports both Proton Pass CLI 2.8+ (including native pass-cli agent management and audit monitoring) and the Proton Pass HTTP API with opaque host token env references and 0.00 Hz idle hygiene.",
+  "submittedAt": "2027-01-02T04:44:00Z",
+  "updatedAt": "2027-01-02T04:44:00Z",
+  "review": {
+    "status": "unreviewed",
+    "reviewedCommit": null,
+    "notes": []
+  },
+  "history": []
+}
