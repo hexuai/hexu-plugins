@@ -1,0 +1,45 @@
+{
+  "id": "maci0/gauntlet",
+  "name": "Gauntlet",
+  "description": "Native Hexu UI, live telemetry, and runtime controls for maci0/gauntlet powered by a bounded Go WebAssembly engine.",
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "developer-tools",
+    "automation"
+  ],
+  "license": "MIT",
+  "runtime": "wasm",
+  "permissions": [
+    "wasm",
+    "process",
+    "network",
+    "filesystem",
+    "environment",
+    "settings"
+  ],
+  "requirements": {
+    "paseo": ">=0.23.3"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/hexu-plugin-gauntlet",
+    "commit": "6d55a8f1118fb721d203e1a238be49467fc5557c",
+    "contentSha256": "9ebaf8c65640ad76dfd745305c3261c23d317e058b50a918d41eac4eb1442f12"
+  },
+  "media": [
+    "media/gauntlet-dashboard.png",
+    "media/gauntlet-configure.png"
+  ],
+  "readme": "Run maci0/gauntlet directly inside Hexu with native hexu.ui.elements@1 views, live measured token telemetry, and runtime controls powered by a bounded Go WebAssembly engine (gauntlet.wasm, up to 64 pages / 4 MiB linear memory, zero start function). Covers Configure (17 review sets, 74 reviews, semantic search, file-signal suggest preview, prompt preview, agent model/effort selection, dry run, and 2-step launch confirmation), Live Run Dashboard (metric grid, activity throughput chart, split pass/fail bar, per-lane timeout bars, 74-review status matrix, normalized feed), Runtime Controls, and zero-subprocess JSONL journal history. Spawns gauntlet web --port 0 --json lazily on demand (0.00 Hz idle), enforces loopback-only URLs with Idempotency-Key headers, and redacts bearer tokens from UI snapshots, logs, and manager.summary.",
+  "submittedAt": "2027-01-02T04:29:00Z",
+  "updatedAt": "2027-01-02T04:29:00Z",
+  "review": {
+    "status": "unreviewed",
+    "reviewedCommit": null,
+    "notes": []
+  },
+  "history": []
+}
