@@ -176,7 +176,16 @@ export function verifySource(m, files) {
   check(idMatch && nameMatch && plugin.description === m.description &&
     equal(plugin.requirements, m.requirements), "paseo-plugin.json identity, description or requirements mismatch");
   if (plugin.runtime !== undefined) check(plugin.runtime === m.runtime, "Plugin runtime mismatch");
-  if (plugin.permissions !== undefined) check(equal(plugin.permissions, m.permissions), "Plugin permissions mismatch");
+  // The daemon interprets these as capability requests. Catalog disclosures
+  // also cover other code paths, including the TypeScript adapter.
+  if (plugin.permissions !== undefined) {
+    const grants = plugin.permissions;
+    check(Array.isArray(grants) && grants.length <= 16 &&
+      grants.every(p => p === "network" || p === "loopback_http"),
+      "paseo-plugin.json permissions may only request network or loopback_http. Put capability labels in the registry manifest.");
+    check(!grants.length || m.permissions.includes("network"),
+      "Disclose network in the registry manifest for daemon network or loopback_http requests");
+  }
   const paths = [...files.keys()];
   const entry = {
     ts: /^index\.(client|server)\.tsx?$/,

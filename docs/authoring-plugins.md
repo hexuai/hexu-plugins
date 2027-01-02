@@ -62,6 +62,8 @@ Place `paseo-plugin.json` at the root of your plugin repository. `hexu-paseo` va
 
 ### Manifest constraints
 
+The catalog lists capabilities for people reviewing the plugin. The optional top-level `permissions` in `paseo-plugin.json` requests daemon capabilities. Omit it unless needed. The daemon accepts only `network` and `loopback_http` (up to 16 entries). Both require `network` in the catalog. A loopback listener also needs an explicit host grant. Keep RPC permissions on their RPC contracts and list filesystem, settings and WASM use in the catalog.
+
 - **`id`:** Must match your registry slug (`<slug>`, `paseo-<slug>`, `hexu-<slug>`, or `hexu-plugin-<slug>`). Registry slugs omit any `paseo-` prefix.
 - **`name`, `description`, `requirements`:** Must match your registry submission `manifest.json` (`name` may optionally be prefixed with `Hexu ` or `Paseo ` in `paseo-plugin.json`).
 - **Asset paths (`icon`, `media`, `wasm.server`, `wasm.ui`):** Relative forward-slash paths inside the plugin directory only. Leading `/`, `..`, backslashes, query/fragment characters, and control characters are rejected. `icon` must be a `.png`; WASM paths must end in `.wasm`.

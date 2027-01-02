@@ -100,6 +100,25 @@ test("manifest binds ID, path, owner, registry policy, metadata and local screen
   assert.throws(() => json(Buffer.from('{"a":1,"\\u0061":2}'), "duplicate"), /Duplicate/);
 });
 
+test("daemon grants use the host vocabulary and require catalog disclosure", () => {
+  const files = source();
+  const m = example();
+  const verify = (permissions, disclosures) => {
+    files.set("paseo-plugin.json", data({ id: "hello", name: m.name, description: m.description, permissions }));
+    verifySource({ ...m, permissions: disclosures, artifact: { ...m.artifact, contentSha256: hashTree(files) } }, files);
+  };
+  const catalog = ["filesystem", "network", "settings", "wasm"];
+  verify(undefined, catalog);
+  verify([], []);
+  for (const grant of ["network", "loopback_http"]) {
+    verify([grant], catalog);
+    assert.throws(() => verify([grant], ["wasm"]), /Disclose network/);
+  }
+  for (const invalid of [catalog, ["daemon.manage"], ["network", "settings"], null, "network", Array(17).fill("network")]) {
+    assert.throws(() => verify(invalid, catalog), /paseo-plugin.json permissions/);
+  }
+});
+
 test("verification detects a changed file, missing manifest and mismatched identity despite a new digest", () => {
   const files = source();
   const m = example();
