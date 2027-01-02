@@ -142,6 +142,8 @@ test("prefixless slugs match paseo-prefixed upstream repos and reject paseo- slu
   assert.throws(() => validateManifest({ ...m, id: "alice/paseo-hello", artifact: { ...m.artifact, remote: "https://github.com/alice/paseo-hello" } }, "alice/paseo-hello", categories), /paseo- prefix/);
   m.artifact.remote = "https://github.com/alice/paseo-hello";
   validateManifest(m, id, categories);
+  m.artifact.remote = "https://github.com/alice/hexu-plugin-hello";
+  validateManifest(m, id, categories);
   const files = new Map([
     ["paseo-plugin.json", data({ id: "paseo-hello", name: "Paseo Hello", description: "A greeting" })],
     ["index.server.ts", Buffer.from("export default function hello() {}")],
