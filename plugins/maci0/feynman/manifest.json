@@ -1,0 +1,44 @@
+{
+  "id": "maci0/feynman",
+  "name": "Feynman",
+  "description": "Research agent workflows, literature search, citation provenance, and evidence-first review for Hexu and Paseo.",
+  "author": {
+    "github": "maci0",
+    "name": "Marcel W. Wysocki"
+  },
+  "categories": [
+    "productivity",
+    "integrations"
+  ],
+  "license": "MIT",
+  "runtime": "wasm",
+  "permissions": [
+    "wasm",
+    "commands",
+    "settings",
+    "agents",
+    "network",
+    "filesystem"
+  ],
+  "requirements": {
+    "paseo": ">=0.16.1"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/hexu-plugin-feynman",
+    "commit": "f3b7147353fa88e2e16e989e3ea1acd46f3984fd",
+    "contentSha256": "fc9117cde6cf684fb49777dd3b1dead9e8b911552945259074d16d8a9931e689"
+  },
+  "media": [
+    "media/screenshot-feynman.png"
+  ],
+  "readme": "Run evidence-first research workflows directly in Hexu and Paseo with a bounded Rust WebAssembly core. Supports deep research, literature reviews, paper-vs-code audits, severity-graded reviews, bounded review loops, replication planning, ML training recipes, source comparison, paper drafting, and disk-backed single-source summaries. Includes dual-index citation provenance tracking, Crossref and OpenAlex retraction checking, a source curator toggle, academic database search, and a redacted headless manager summary.",
+  "submittedAt": "2027-01-02T04:20:00Z",
+  "updatedAt": "2027-01-02T04:20:00Z",
+  "review": {
+    "status": "unreviewed",
+    "reviewedCommit": null,
+    "notes": []
+  },
+  "history": []
+}
